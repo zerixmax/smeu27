@@ -1,7 +1,7 @@
 # Tehnička dokumentacija projekta: Suha Marina PROIZD (suhamarina.eu)
 
-**Verzija dokumentacije:** 1.6.0 (`v1.0.19` / build `20261113.4`)  
-**Datum ažuriranja:** 14. studenoga 2026.  
+**Verzija dokumentacije:** 1.7.0 (`v1.0.20` / build `20261116.1`)  
+**Datum ažuriranja:** 16. studenoga 2026.  
 **Autor:** OleaD  
 **Klijent:** Obrt Proizd – Suha Marina, Vela Luka, Otok Korčula  
 
@@ -49,7 +49,8 @@ suhamarinaeu27/
 │   │   ├── 08-11-2026.md       # Faze 1–4 + Sprint 4 (Daylight Marine redizajn & Nikolin tekst)
 │   │   ├── 10-11-2026.md       # Sprint 5 (masonry, društvene mreže, crs.hr, AI/GEO llms.txt)
 │   │   ├── 13-11-2026.md       # Sprint 6–8 (ServiceBanners, responsive kartice, 5 detaljnih stranica)
-│   │   └── 14-11-2026.md       # Sprint 9 (Unifikacija palete boja u Liburnija-smeđi ton)
+│   │   ├── 14-11-2026.md       # Sprint 9 (Unifikacija palete boja u Liburnija-smeđi ton)
+│   │   └── 16-11-2026.md       # Sprint 10 ("Nautička Tikovina & Mahagonij" paleta i vizualno usklađivanje)
 │   └── DOKUMENTACIJA.md        # Glavni tehnički dokument projekta
 ├── scripts/
 │   └── snapshot-cjenik.mjs     # Automatska pohrana verzija cjenika u arhivu (pre-build)
@@ -214,17 +215,17 @@ docker stop shm-nginx-test
 
 ---
 
-## 8. Verzioniranje i povijest faza (v1.0.19)
+## 8. Verzioniranje i povijest faza (v1.0.20)
 
 Verzija je zapisana u **četiri** datoteke koje moraju ostati sinkronizirane:
-- `package.json` (`"version": "1.0.19"`)
+- `package.json` (`"version": "1.0.20"`)
 - `package-lock.json` (generirani lockfile; `npm version` ga ažurira automatski)
 - `src/data/version.json` — izvor verzije za footer (`Footer.astro`)
 - `public/version.json` — javno dostupna kopija iste verzije
 
 Format build ID-a je `YYYYMMDD.N`; footer prikazuje `vX.Y.Z#YYYYMMDD.N`. Nakon svake sesije provjeriti da se ispravna verzija pojavljuje u `dist/index.html`.
 
-Trenutno stanje: **v1.0.19 / `20261113.4`** (Završene Faze 1–4, Sprint 4, Sprint 5, Sprint 6, Sprint 7, Sprint 8 i Sprint 9):
+Trenutno stanje: **v1.0.20 / `20261116.1`** (Završene Faze 1–4, Sprint 4, Sprint 5, Sprint 6, Sprint 7, Sprint 8, Sprint 9 i Sprint 10):
 - **Faza 1:** Globalni podaci (`Ulica 41, br. 42`, `nikola.mul@gmail.com`), `sameAs` društvene mreže, prošireni `knowsAbout` u Schema.org te usklađeni Open Graph / Twitter Card meta podaci s apsolutnim URL-om slike (`1200×630 px`).
 - **Faza 2:** Navigacija i podnožje (`Navbar.astro`, `Footer.astro`) s društvenim mrežama (Facebook, Instagram, WhatsApp), poveznicom na ribolovnu elektroniku i komponentom `BackToTop.astro` (Astro SOP, nula CLS-a).
 - **Faza 3:** Proširenje i višejezično usklađenje kartica usluga (`ServicesGrid.astro` — HR, EN, DE).
@@ -285,5 +286,20 @@ Trenutno stanje: **v1.0.19 / `20261113.4`** (Završene Faze 1–4, Sprint 4, Spr
 1. **Unificirana paleta (`ServiceBanners.astro`):** Prema Nikolinoj povratnoj informaciji s WhatsAppa, uklonjeno je šarenilo od 5 različitih boja. Svih 5 naslovnih traka i lijevi akcenti sada koriste jedinstvenu, toplu brončano-smeđu boju (`#8C7355`) uz bijeli tekst i `amber-100/90` opise, čime je postignut čist i ozbiljan "Clean Marine" izgled po uzoru na *Nautički centar Liburnija*.
 2. **Bedževi i čitljivost:** Bedževi brendova unutar servisnih traka prilagođeni su s poluprozirnom bijelom pozadinom (`bg-white/25`) za optimalan kontrast na smeđoj podlozi.
 3. **Verifikacija i build:** Provjereni tipovi (`npx tsc --noEmit`, `npm run check` s 0 grešaka) i uspješno izrađen produkcijski build (**v1.0.19 / `20261113.4`**).
+
+## Sprint 10: "Nautička Tikovina & Mahagonij" paleta i vizualno usklađivanje (16.11.2026.)
+**Verzija rješenja:** v1.0.20 (Build `20261116.1`)  
+**Status:** Produkcijski spremno, testirano i verificirano.
+
+#### Ključni postignuti rezultati:
+1. **Nova "Nautička Tikovina & Mahagonij" paleta (`ServiceBanners.astro`):** Hladna siva pozadina sekcije `#usluge` zamijenjena je toplom pješčanom nijansom (`#FAF7F0`). Svih 5 kartica koristi bogatu boju tople tikovine (`#995F2F`) za naslovne trake, duboki mahagonij (`#622B14`) za bočne akcente (`border-l-8`) i primarne CTA gumbe, toplu bijelo-bež nijansu (`#FAF7F0`) za kratke uvode te boju tikovine (`#995F2F`) za kvačice u popisima zahvata.
+2. **Pješčani bedževi brendova:** U 2. i 3. sekciji (Suzuki, Honda, Tohatsu, Hidea / Minn Kota, Garmin, Lowrance) prozirni bedževi zamijenjeni su kontrastnim pločicama u boji toplog pijeska (`bg-[#E4D6A9]`) s tamnim mahagonij tekstom (`text-[#622B14] font-black`).
+3. **Zamjena slike u 5. sekciji (`pomoc-na-moru`):** Uklonjena je okrugla 360° "mali planet" slika plaže (`planet-nova-2018.jpg`) i postavljena standardna fotografija iz galerije (`suha-marina-eu-servis-motora_03.jpg`).
+4. **Usklađenje Headera (`Navbar.astro`), Hero sekcije (`Hero.astro`), dvodijelnog Footera (`Footer.astro`), `BackToTop.astro` i `QuickContactCTA.astro`:**
+   - **Header (`Navbar.astro`):** Topla pješčana podloga (`bg-[#E4D6A9]/95`) s gornjim mahagonij obrubom (`border-t-4 border-t-[#622B14]`) i donjom linijom tikovine (`border-b-[#995F2F]/40`). Logo je u svijetloj kapsuli (`bg-[#FAF7F0]/90`), navigacijski linkovi u dubokom mahagoniju (`text-[#622B14] hover:text-[#995F2F]`), *Ribolovna elektronika* istaknuta bedžem u boji tikovine (`bg-[#995F2F] text-[#FAF7F0]`), a prebacivač jezika (`HR / EN / DE`), telefonski CTA i mobilni izbornik u potpunosti su usklađeni u mahagonij/tikovina/pijesak tonove.
+   - **Hero (`Hero.astro`):** Topli prijelaz pozadine (`bg-gradient-to-b from-[#E4D6A9]/45 via-[#FAF7F0] to-[#FAF7F0]`), H1 naslov spaja obje tamnije nijanse palete (`text-[#622B14]` + `text-[#995F2F]`), gumb za telefonski poziv je u dubokom mahagoniju (`bg-[#622B14] hover:bg-[#995F2F] text-white`), a okvir fotografije krana i donja info-traka (`16 t Scania F600 AXP • 3 širilice`) stilizirani su u mahagonij (`bg-[#622B14]`) s pješčanim bedžem (`bg-[#E4D6A9] text-[#622B14]`).
+   - **Footer (`Footer.astro`), `BackToTop.astro` i `QuickContactCTA.astro`:** Podnožje je podijeljeno u dva dijela s dvije tamnije nijanse palete (gornji dio s 4 stupca u toploj tikovini `bg-[#995F2F]`, donja traka u dubokom mahagoniju `bg-[#622B14]`). `BackToTop` gumb je podignut (`bottom-24 md:bottom-20`), usklađen u mahagonij/tikovinu i obogaćen CSS `@keyframes back-to-top-float` animacijom strelice, dok je mobilni fiksni gumb *"Nazovi"* u `QuickContactCTA.astro` također prebačen u mahagonij (`bg-[#622B14]`).
+5. **Verifikacija i build:** `npm run check` (0 errors, 0 warnings, 0 hints), `npx tsc --noEmit` (exit 0) i `npm run build` (11 statičkih stranica, verzija **v1.0.20 / `20261116.1`**).
+
 
 
