@@ -1,114 +1,144 @@
-# SuhaMarinaEu27 🛥️
+# SuhaMarinaEu27 (`suhamarina.eu`)
 
-Produkcijska web platforma obrta **Proizd – Suha Marina i vez** (Vela Luka, Korčula), migrirana sa zastarjelog sistema Joomla 3.10.12 na moderan, ultra-brzi **Astro 7** framework.
+Produkcijska web platforma obrta **Proizd – Suha Marina i servis brodova** (Ulica 41, br. 42, 20270 Vela Luka, otok Korčula), migrirana s naslijeđenog Joomla 3.10.12 CMS-a na statički generirani **Astro 7** framework.
 
-Projekt je optimiziran prema OleaD standardima: minimalan JavaScript footprint, semantička SEO/GEO optimizacija, lokalizacija (HR/EN/DE), integrirani YouTube Lite modal te puna zakonska usklađenost s mjerama kontrole cijena (NN 101/2026).
-
----
-
-## 🚀 Tehnološki stack
-
-* **Framework:** [Astro](https://astro.build/) (Static Site Generation / Island Architecture)
-* **Tranzicije stranica:** Astro `ClientRouter` (nativni View Transitions)
-* **Stilizacija:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)
-* **Fontovi:** Self-hosted Inter & JetBrains Mono (latin + latin-ext, `font-display: swap`)
-* **Tipizacija:** TypeScript & Strict Type Checking
-* **Optimizacija slika:** `astro:assets` (`<Image />` WebP/AVIF konverzija)
-* **Deploy & Poslužitelj:** Docker kontejner na MyDataKnox VPS (Coolify orkestracija)
-* **Mail & DNS:** Totohost cPanel (MX i DNS mail zapisi ostaju nepromijenjeni)
+- **Produkcijska domena:** [https://suhamarina.eu](https://suhamarina.eu)
+- **Trenutna verzija:** `v1.0.22` (build `20261209.2`)
+- **Izlaz builda:** 11 statičkih HTML stranica + strojni CSV endpointi (NN 101/2026) + i18n sitemap + AI/GEO `llms.txt`
 
 ---
 
-## ✨ Ključne funkcionalnosti
+## Tehnološki stog
 
-### 1. Interni Release & Build Tracker (`version.json`)
-* Uvedeno interno praćenje verzija i buildova aplikacije kroz datoteku `src/data/version.json`.
-* U podnožju stranice (footer) u realnom vremenu se prikazuje oznaka:
-  $$\text{v1.0.0\#20260919.1}$$
-  zajedno s hover prikazom datuma zadnjeg builda i sažetkom izmjena (changelog), što omogućuje trenutnu provjeru uspješnosti deploya na poslužitelju.
-
-### 2. Puna zakonska usklađenost (NN 101/2026 & HOK)
-* **Isticanje sidrene cijene:** Uz svaku aktualnu cijenu usluge vidljivo je istaknuta referentna (sidrena) cijena koja je vrijedila na dan **10. rujna 2026.**
-* **Strojno čitljiv cjenik (CSV):** Implementiran dinamički endpoint `/cjenik-download.csv` koji automatski generira datoteku prema službenoj HOK nomenklaturi:
-  `USL_VELALUKA_001_0001_YYYYMMDD_HHMM.csv`
-* **Arhiva promjena:** Podstranica `/objava-cjenika` osigurava javnu dostupnost svih verzija cjenika minimalno 30 dana od objave. Svaka promjena `src/data/cjenik.json` automatski se pohranjuje kao snapshot u `src/data/arkhiva/` (skripta `scripts/snapshot-cjenik.mjs` pri svakom buildu), a verzije su dostupne i strojno na `/arkhiva/<datum>.csv`.
-
-### 3. Višejezičnost (i18n)
-* Podržana 3 jezika bez vanjskih ovisnosti:
-  * 🇭🇷 **Hrvatski (HR):** Zadana ruta (`/`)
-  * 🇬🇧 **Engleski (EN):** Prefiks (`/en/`)
-  * 🇩🇪 **Njemački (DE):** Prefiks (`/de/`)
-* Automatski mapirani `hreflang` tagovi za međunarodni SEO.
-* Prilagođene poruke za WhatsApp upite ovisno o trenutno aktivnom jeziku posjetitelja.
-
-### 4. Visoka konverzija (CTA) & Mediji
-* **Primarni kontakt:** Direktno povezivanje na glavni broj telefona: **`+385 98 954 03 88`**.
-* **Mobilni Sticky CTA:** Fiksna traka na dnu mobilnih uređaja za direktan poziv i WhatsApp upit jednim dodirom.
-* **YouTube Lite Embed:** Lazy-load komponenta za video isječak (`mxzdmVqcefc`) koja ne usporava početno renderiranje stranice.
-* **Kapaciteti:** Istaknute specifikacije kamionskog krana Scania F600 AXP nosivosti 16 tona s 3 širilice za brage te pozicija 500 m od mora.
+- **Framework:** [Astro 7](https://astro.build/) (Static Site Generation, `ClientRouter` SPA prijelazi)
+- **Stilizacija:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`) — nautička paleta **"Tikovina & Mahagonij"** (`#622B14`, `#995F2F`, `#978F66`, `#E4D6A9`, `#FAF7F0`)
+- **Tipizacija:** TypeScript 5.9 (`strict`) + `@astrojs/check`
+- **Fontovi:** Self-hosted varijabilni fontovi Inter & JetBrains Mono (4 WOFF2 datoteke: `latin` + `latin-ext`, `font-display: swap`)
+- **Mediji i performanse:** `astro:assets` (`<Image />` WebP optimizacija), YouTube Lite fasada i Google Maps fasada (`IntersectionObserver`)
+- **SEO & AI/GEO:** `@astrojs/sitemap` (`hr-HR`, `en-US`, `de-DE`), Schema.org JSON-LD (`AutoRepair`/`LocalBusiness`, `EmergencyService`, `Service`, `FAQPage`, `VideoObject`), `public/llms.txt` i `public/robots.txt` (pravila za AI crawlere)
+- **Produkcijski poslužitelj:** Dvofazni `Dockerfile` (`Node >=22.12` build → `nginx:alpine` serving s `nginx.conf` cache politikama i gzip kompresijom) na Coolify VPS-u (`185.203.18.40`)
 
 ---
 
-## 📁 Struktura projekta
+## Ključne funkcionalnosti
+
+### 1. Službeni cjenik i zakonska usklađenost (NN 101/2026 & HOK)
+- **Centralni izvor:** [src/data/cjenik.json](src/data/cjenik.json) sadrži 8 službenih usluga klijenta s aktualnim i referentnim (sidrenim) cijenama na dan **10. rujna 2026.** te HR/EN/DE prijevodima.
+- **Strojno čitljiv CSV (UTF-8 s BOM):** Rute `/cjenik.csv` i `/cjenik-download.csv` generiraju CSV prema službenom HOK predlošku (`OBLIK_ADRESA_POSLOVNICA_BROJPOHRANE_YYYYMMDD_HHmm.csv`, npr. `USL_VELALUKA_001_0002_20261209_0830.csv`).
+- **Digitalna arhiva (≥30 dana):** Skripta `scripts/snapshot-cjenik.mjs` (pokreće se automatski pri `npm run build`) sprema svaku novu verziju cjenika u `src/data/arkhiva/`. Stranica `/objava-cjenika` prikazuje aktualni cjenik i arhivu svih pohranjenih verzija, svaku dostupnu za preuzimanje na `/arkhiva/<datum>.csv`.
+
+### 2. Višejezičnost (HR / EN / DE) i SEO klaster rute
+- **Naslovnice po jeziku:** `/` (HR), `/en/` (EN), `/de/` (DE) s automatskim `hreflang` oznakama i lokaliziranim WhatsApp porukama (`src/i18n/ui.ts`).
+- **5 namjenskih SEO stranica usluga:**
+  - `/suhi-vez-i-kran-16t-korcula`
+  - `/servis-i-dijagnostika-brodskih-motora`
+  - `/ugradnja-minn-kota-garmin-force-korcula`
+  - `/podvodni-radovi-i-hrb-pregledi-korcula`
+  - `/pomoc-na-moru-i-tegljenje-korcula`
+
+### 3. Verzioniranje i praćenje builda
+- Verzija se sinkronizirano održava u **4 datoteke**: `package.json`, `package-lock.json`, `src/data/version.json` i `public/version.json` (dostupno javno na `/version.json`).
+- U podnožju stranice (`Footer.astro`) prikazuje se oznaka `vX.Y.Z` (npr. `v1.0.22`) uz `title` atribut s brojem builda i datumom (`Build 20261209.2 • 2026-12-09`).
+
+### 4. Konverzija i mediji
+- **Primarni kontakt:** `+385 98 954 03 88` (poziv i WhatsApp), dodatni kontakti, e-mail `nikola.mul@gmail.com`, Facebook i Instagram poveznice.
+- **Mobilni Sticky CTA (`QuickContactCTA.astro`):** Fiksna traka za brzi poziv i WhatsApp upit + animirani `BackToTop.astro` gumb.
+- **Oprema i kapaciteti:** Kamionski kran Scania F600 AXP nosivosti 16 tona s 3 širilice za brage, suhi vez 500 m od mora, galerija od 25 fotografija s lightbox pregledom.
+
+---
+
+## Razvojne naredbe
+
+Zahtjev okruženja: **Node.js `>=22.12.0`**.
+
+```bash
+# Lokalni dev poslužitelj (u pozadini prema AGENTS.md)
+npx astro dev --background
+npx astro dev status
+npx astro dev logs
+npx astro dev stop
+
+# Provjera tipova i Astro komponenti
+npm run check
+npx tsc --noEmit
+
+# Produkcijski build (automatski pokreće snapshot cjenika + astro build)
+npm run build
+
+# Lokalni pregled izgrađenog dist/ direktorija
+npm run preview
+```
+
+---
+
+## Struktura projekta
 
 ```text
 SuhaMarinaEu27/
 ├── docs/
-│   └── dev-logs/              # Dnevnički zapisi po datumima (SOP)
+│   ├── DOKUMENTACIJA.md          # Glavna tehnička dokumentacija i povijest sprintova
+│   └── dev-logs/                 # Kronološki dnevnici rada po datumima
 ├── public/
-│   ├── favicon.svg            # Glavni SVG favicon
-│   ├── favicon.ico
-│   ├── robots.txt             # SEO indeksacija i veza na sitemap
-│   ├── og-image.jpg           # Social-share slika (Open Graph, 1200x630)
-│   ├── suhamarianeu_ikone_*.webp # 5 WebP ikonica usluga u ServiceBanners sekcijama
-│   └── fonts/                 # Self-hosted Inter & JetBrains Mono (woff2 + fonts.css)
+│   ├── fonts/                    # 4 variable WOFF2 fonta (Inter, JetBrains Mono) + fonts.css
+│   ├── favicon.svg / favicon.ico # Vektorski i višerezolucijski favicon
+│   ├── og-image.jpg              # Open Graph / Twitter Card slika (1200x630)
+│   ├── llms.txt                  # AI/GEO baza znanja za pretraživače i agente
+│   ├── robots.txt                # Pravila indeksiranja (uključujući AI botove) i sitemap
+│   ├── version.json              # Javni JSON aktualne verzije i builda
+│   └── suhamarianeu_ikone_*.webp # 5 WebP ilustracija usluga za ServiceBanners
 ├── scripts/
-│   └── snapshot-cjenik.mjs    # Automatska pohrana verzija cjenika u arhivu
+│   └── snapshot-cjenik.mjs       # Pre-build pohrana verzije cjenika u arhivu
 ├── src/
 │   ├── assets/
-│   │   ├── images/
-│   │   │   └── gallery/       # Korištene fotografije krana, hangara i radionice
-│   │   └── logos/             # Transparentni PROIZD logo i brendovi partnera
+│   │   ├── images/gallery/       # 25 optimiziranih fotografija infrastrukture i radova
+│   │   └── logos/                # PROIZD logo i logotipi partnerskih brendova
 │   ├── components/
-│   │   ├── Footer.astro       # OleaD potpis, zakonski linkovi i prikaz verzije
-│   │   ├── Navbar.astro       # Navigacija, jezični preklopnik i astro:page-load eventi
-│   │   ├── Hero.astro         # Hero s kranom, lokacijom i CTA gumbima
-│   │   ├── Partners.astro     # Logotipi partnera (pri dnu, iznad Footera)
-│   │   ├── ServiceBanners.astro # 5 obojenih traka, velike ilustracije; desktop otvoreno / mobitel zatvoreno (HR/EN/DE)
-│   │   ├── Gallery.astro      # Galerija infrastrukture
-│   │   ├── PriceTable.astro   # NN 101/2026 cjenik sa sidrenim cijenama
-│   │   ├── QuickContactCTA.astro# Fiksni mobilni poziv / WhatsApp
-│   │   ├── SEO.astro          # Canonical, hreflang, OpenGraph, Twitter i meta tagovi
-│   │   └── Schema.astro       # JSON-LD LocalBusiness strukturirani podaci
+│   │   ├── BackToTop.astro       # Animirani gumb za povratak na vrh
+│   │   ├── FAQ.astro             # Česta pitanja + FAQPage JSON-LD
+│   │   ├── Footer.astro          # Dvodijelni footer, kontakti, NN 101/2026 linkovi i verzija
+│   │   ├── Gallery.astro         # Masonry galerija (6 nasumičnih + lightbox kroz svih 25)
+│   │   ├── Hero.astro            # Hero sekcija s kranom 16 t i CTA gumbima
+│   │   ├── LocationAndReviews.astro # Google Maps fasada (lazy-load) i recenzije
+│   │   ├── Navbar.astro          # Navigacija, HR/EN/DE preklopnik i mobilni izbornik
+│   │   ├── Partners.astro        # Traka logotipa partnerskih brendova iznad footera
+│   │   ├── PriceTable.astro      # Tablica cjenika sa sidrenim cijenama (HR/EN/DE)
+│   │   ├── QuickContactCTA.astro # Fiksna mobilna traka za poziv i WhatsApp
+│   │   ├── SEO.astro             # Canonical, hreflang, OpenGraph i Twitter Card meta tagovi
+│   │   ├── Schema.astro          # Schema.org JSON-LD (@graph) strukturirani podaci
+│   │   ├── ServiceBanners.astro  # 5 harmonika kartica usluga (Tikovina & Mahagonij paleta)
+│   │   └── VideoSection.astro    # YouTube Lite fasada (mxzdmVqcefc)
 │   ├── data/
-│   │   ├── cjenik.json        # Verzionirana baza usluga i sidrenih cijena
-│   │   ├── arkhiva/           # Snapshotovi prethodnih verzija cjenika (NN 101/2026)
-│   │   └── version.json       # Podaci o internoj verziji aplikacije i buildu
+│   │   ├── cjenik.json           # Službeni cjenik (8 stavki, HR/EN/DE, NN 101/2026)
+│   │   ├── arkhiva/              # Snapshotovi objavljenih verzija cjenika
+│   │   └── version.json          # Izvor verzije za Footer.astro
 │   ├── i18n/
-│   │   └── ui.ts              # Rječnik prijevoda i pomoćne i18n funkcije
+│   │   └── ui.ts                 # Prijevodi (HR, EN, DE) i useTranslations pomoćnik
 │   ├── layouts/
-│   │   └── Layout.astro       # Bazni HTML kostur s ClientRouterom i fontovima
+│   │   └── Layout.astro          # Glavni HTML kostur (ClientRouter, fontovi, SEO, Schema)
 │   ├── lib/
-│   │   ├── cjenik.ts          # Dijeljeni CSV builder i imena datoteka (single source)
-│   │   └── arkhiva.ts         # Čitanje i sortiranje snimljenih verzija cjenika
-│   └── pages/
-│       ├── index.astro        # Glavna stranica (HR)
-│       ├── objava-cjenika.astro # Zakonska objava + digitalna arhiva (NN 101/2026)
-│       ├── suhi-vez-i-kran-16t-korcula.astro # Detaljna stranica: suhi vez i kran 16 t
-│       ├── servis-i-dijagnostika-brodskih-motora.astro # Detaljna stranica: servis motora
-│       ├── ugradnja-minn-kota-garmin-force-korcula.astro # Detaljna stranica: brodska elektronika
-│       ├── podvodni-radovi-i-hrb-pregledi-korcula.astro # Detaljna stranica: podvodni radovi
-│       ├── pomoc-na-moru-i-tegljenje-korcula.astro # Detaljna stranica: pomoć na moru
-│       ├── cjenik.csv.ts      # Generiranje strojnog CSV-a po HOK standardu
-│       ├── cjenik-download.csv.ts # Alias ruta za /cjenik-download.csv
-│       ├── arkhiva/[datum].csv.ts  # Strojni CSV preuzimanje arhivskih verzija
-│       ├── 404.astro          # OleaD brendirana stranica greške
-│       ├── 500.astro          # Stranica poslužiteljske greške
-│       ├── en/
-│       │   └── index.astro    # Početna stranica na engleskom jeziku
-│       └── de/
-│           └── index.astro    # Početna stranica na njemačkom jeziku
-├── astro.config.mjs           # i18n sitemap i Tailwind v4 Vite plugin
-├── package.json
-└── src/styles/global.css      # Tailwind v4 (@import + @theme) i custom utilities
+│   │   ├── cjenik.ts             # Dijeljeni HOK CSV builder i generator naziva datoteka
+│   │   └── arkhiva.ts            # Učitavanje i sortiranje arhiviranih cjenika
+│   ├── pages/
+│   │   ├── index.astro           # Naslovnica (HR)
+│   │   ├── en/index.astro        # Naslovnica (EN)
+│   │   ├── de/index.astro        # Naslovnica (DE)
+│   │   ├── objava-cjenika.astro  # Službena objava cjenika + digitalna arhiva (NN 101/2026)
+│   │   ├── suhi-vez-i-kran-16t-korcula.astro
+│   │   ├── servis-i-dijagnostika-brodskih-motora.astro
+│   │   ├── ugradnja-minn-kota-garmin-force-korcula.astro
+│   │   ├── podvodni-radovi-i-hrb-pregledi-korcula.astro
+│   │   ├── pomoc-na-moru-i-tegljenje-korcula.astro
+│   │   ├── 404.astro / 500.astro # Prilagođene stranice grešaka
+│   │   ├── cjenik.csv.ts         # Strojni CSV cjenik (/cjenik.csv)
+│   │   ├── cjenik-download.csv.ts# Alias ruta (/cjenik-download.csv)
+│   │   └── arkhiva/[datum].csv.ts# CSV preuzimanje pojedinih arhivskih verzija
+│   └── styles/
+│       └── global.css            # Tailwind v4 (@import + @theme) i stilovi
+├── astro.config.mjs              # Konfiguracija Astra (site, i18n sitemap, Tailwind v4)
+├── Dockerfile                    # Dvofazni produkcijski build (Node → nginx:alpine)
+├── nginx.conf                    # Nginx cache politike, gzip i sigurnosna zaglavlja
+├── package.json                  # Ovisnosti i npm skripte
+└── tsconfig.json                 # TypeScript postavke
 ```
+
+Detaljnija tehnička dokumentacija i kronologija svih sprintova dostupni su u [docs/DOKUMENTACIJA.md](docs/DOKUMENTACIJA.md).
