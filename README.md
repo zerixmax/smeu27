@@ -3,7 +3,7 @@
 Produkcijska web platforma obrta **Proizd – Suha Marina i servis brodova** (Ulica 41, br. 42, 20270 Vela Luka, otok Korčula), migrirana s naslijeđenog Joomla 3.10.12 CMS-a na statički generirani **Astro 7** framework.
 
 - **Produkcijska domena:** [https://suhamarina.eu](https://suhamarina.eu)
-- **Trenutna verzija:** `v1.0.22` (build `20261209.2`)
+- **Trenutna verzija:** `v1.0.23` (build `20261209.3`)
 - **Izlaz builda:** 11 statičkih HTML stranica + strojni CSV endpointi (NN 101/2026) + i18n sitemap + AI/GEO `llms.txt`
 
 ---
@@ -38,7 +38,7 @@ Produkcijska web platforma obrta **Proizd – Suha Marina i servis brodova** (Ul
 
 ### 3. Verzioniranje i praćenje builda
 - Verzija se sinkronizirano održava u **4 datoteke**: `package.json`, `package-lock.json`, `src/data/version.json` i `public/version.json` (dostupno javno na `/version.json`).
-- U podnožju stranice (`Footer.astro`) prikazuje se oznaka `vX.Y.Z` (npr. `v1.0.22`) uz `title` atribut s brojem builda i datumom (`Build 20261209.2 • 2026-12-09`).
+- U podnožju stranice (`Footer.astro`) prikazuje se oznaka `vX.Y.Z` (npr. `v1.0.23`) uz `title` atribut s brojem builda i datumom (`Build 20261209.3 • 2026-12-09`).
 
 ### 4. Konverzija i mediji
 - **Primarni kontakt:** `+385 98 954 03 88` (poziv i WhatsApp), dodatni kontakti, e-mail `nikola.mul@gmail.com`, Facebook i Instagram poveznice.

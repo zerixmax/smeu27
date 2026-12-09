@@ -1,6 +1,6 @@
 # Tehnička dokumentacija projekta: Suha Marina PROIZD (suhamarina.eu)
 
-**Verzija dokumentacije:** 1.8.1 (`v1.0.22` / build `20261209.2`)  
+**Verzija dokumentacije:** 1.9.0 (`v1.0.23` / build `20261209.3`)  
 **Datum ažuriranja:** 9. prosinca 2026.  
 **Autor:** OleaD  
 **Klijent:** Obrt Proizd – Suha Marina, Vela Luka, Otok Korčula  
@@ -216,17 +216,17 @@ docker stop shm-nginx-test
 
 ---
 
-## 8. Verzioniranje i povijest faza (v1.0.22)
+## 8. Verzioniranje i povijest faza (v1.0.23)
 
 Verzija je zapisana u **četiri** datoteke koje moraju ostati sinkronizirane:
-- `package.json` (`"version": "1.0.22"`)
+- `package.json` (`"version": "1.0.23"`)
 - `package-lock.json` (generirani lockfile; `npm version` ga ažurira automatski)
 - `src/data/version.json` — izvor verzije za footer (`Footer.astro`)
 - `public/version.json` — javno dostupna kopija iste verzije
 
 Format build ID-a je `YYYYMMDD.N`; footer prikazuje `vX.Y.Z` uz hover tooltip (`Build YYYYMMDD.N • YYYY-MM-DD`). Nakon svake sesije provjeriti da se ispravna verzija pojavljuje u `dist/index.html` i `dist/version.json`.
 
-Trenutno stanje: **v1.0.22 / `20261209.2`** (Završene Faze 1–4 i Sprintovi 4–11):
+Trenutno stanje: **v1.0.23 / `20261209.3`** (Završene Faze 1–4 i Sprintovi 4–11 — **UŽIVO na `https://suhamarina.eu`**):
 - **Faza 1:** Globalni podaci (`Ulica 41, br. 42`, `nikola.mul@gmail.com`), `sameAs` društvene mreže, prošireni `knowsAbout` u Schema.org te usklađeni Open Graph / Twitter Card meta podaci s apsolutnim URL-om slike (`1200×630 px`).
 - **Faza 2:** Navigacija i podnožje (`Navbar.astro`, `Footer.astro`) s društvenim mrežama (Facebook, Instagram, WhatsApp), poveznicom na ribolovnu elektroniku i komponentom `BackToTop.astro` (Astro SOP, nula CLS-a).
 - **Faza 3:** Proširenje i višejezično usklađenje kartica usluga (`ServicesGrid.astro` — HR, EN, DE).
@@ -302,16 +302,19 @@ Trenutno stanje: **v1.0.22 / `20261209.2`** (Završene Faze 1–4 i Sprintovi 4�
    - **Footer (`Footer.astro`), `BackToTop.astro` i `QuickContactCTA.astro`:** Podnožje je podijeljeno u dva dijela s dvije tamnije nijanse palete (gornji dio s 4 stupca u toploj tikovini `bg-[#995F2F]`, donja traka u dubokom mahagoniju `bg-[#622B14]`). `BackToTop` gumb je podignut (`bottom-24 md:bottom-20`), usklađen u mahagonij/tikovinu i obogaćen CSS `@keyframes back-to-top-float` animacijom strelice, dok je mobilni fiksni gumb *"Nazovi"* u `QuickContactCTA.astro` također prebačen u mahagonij (`bg-[#622B14]`).
 5. **Verifikacija i build:** `npm run check` (0 errors, 0 warnings, 0 hints), `npx tsc --noEmit` (exit 0) i `npm run build` (11 statičkih stranica, verzija **v1.0.20 / `20261116.1`**).
 
-## Sprint 11: Službeni cjenik klijenta (8 stavki, NN 101/2026), ažuriranje `README.md` i migracija domene `suhamarina.eu` (09.12.2026.)
-**Verzija rješenja:** v1.0.22 (Build `20261209.2`)  
-**Status:** Produkcijski spremno, testirano i verificirano (DNS/Coolify migracija u završnoj fazi).
+## Sprint 11: Službeni cjenik klijenta (8 stavki, NN 101/2026), ažuriranje `README.md` i produkcijsko puštanje `suhamarina.eu` (09.12.2026.)
+**Verzija rješenja:** v1.0.23 (Build `20261209.3`)  
+**Status:** UŽIVO u produkciji (`https://suhamarina.eu` — HR VPS `185.203.18.40` + Coolify `knsbwzwda0uodcg2bqx3wgsb` + Cloudflare + HTTPS SSL).
 
 #### Ključni postignuti rezultati:
-1. **Službeni cjenik klijenta (`src/data/cjenik.json`):** Zamijenjeno dosadašnjih 7 probnih stavki s 8 službenih stavki zaprimljenih od klijenta Nikole Žuvele, s usklađenim hrvatskim, engleskim (`nazivEn`) i njemačkim (`nazivDe`) nazivima, aktualnim i sidrenim cijenama (10.9.2026.) te `brojPohrane: "0002"` i `datumObjave: "2026-12-09T08:30:00"`.
+1. **Službeni cjenik klijenta (`src/data/cjenik.json`):** Zamijenjeno dosadašnjih 7 probnih stavki s 8 službenih stavki zaprimljenih od klijenta Nikole Žuvele (50,00 €, 60,00 €, 25,00 €, 50,00 €, 70,00 €, 300,00 €, 100,00 €, 35,00 €), s usklađenim hrvatskim, engleskim (`nazivEn`) i njemačkim (`nazivDe`) nazivima, aktualnim i sidrenim cijenama (10.9.2026.) te `brojPohrane: "0002"` i `datumObjave: "2026-12-09T08:30:00"`.
 2. **Digitalna arhiva i HOK CSV (NN 101/2026):** Skriptom `scripts/snapshot-cjenik.mjs` pohranjen je novi arhivski snapshot `src/data/arkhiva/2026-12-09_0830.json` uz zadržavanje prethodne verzije `2026-10-01_0755.json` (≥30 dana). Verificirani su strojni CSV izlazi `/cjenik.csv`, `/cjenik-download.csv` i `/arkhiva/2026-12-09_0830.csv` (UTF-8 s BOM, naziv datoteke `USL_VELALUKA_001_0002_20261209_0830.csv`).
-3. **Verzioniranje i dokumentacija:** Verzija podignuta na **v1.0.22 / `20261209.2`** u `package.json`, `package-lock.json`, `src/data/version.json` i `public/version.json`, potpuno ažuriran `README.md` (točna struktura komponenti, paleta, 11 HTML ruta, NN 101/2026 i razvojne naredbe) te kreiran dev log `docs/dev-logs/09-12-2026.md`.
-4. **Priprema za produkcijsku migraciju domene (`suhamarina.eu`):** Provjereno da u kodu nema referenci na testnu domenu `fromcroatiawithlove.com`; `astro.config.mjs`, `robots.txt`, `llms.txt` i `Schema.astro` koriste isključivo `https://suhamarina.eu`.
-5. **Verifikacija i build:** `npm run check` (0 errors, 0 warnings, 0 hints), `npx tsc --noEmit` (exit 0) i `npm run build` (11 statičkih stranica + CSV rute, verzija **v1.0.22 / `20261209.2`**).
+3. **Produkcijska migracija domene i završni SEO/GEO audit (`v1.0.23`):**
+   - Domene `suhamarina.eu` i `www.suhamarina.eu` migrirane sa starog Totohost hostinga (Njemačka) na HR VPS (`185.203.18.40`) uz aktivnu Cloudflare zaštitu i HTTPS SSL certifikat; na Coolify kontejneru (`knsbwzwda0uodcg2bqx3wgsb`) odvojena je testna domena `fromcroatiawithlove.com`.
+   - Globalnom pretragom potvrđeno je **0 referenci** na `fromcroatiawithlove` i `sslip.io` u `src/`, `public/`, `astro.config.mjs` i `README.md`.
+   - Verificirani svi kanonski URL-ovi, `dist/sitemap-0.xml`, `dist/robots.txt` (`Sitemap: https://suhamarina.eu/sitemap-index.xml`) i `dist/llms.txt` — svi pokazuju isključivo na `https://suhamarina.eu`.
+4. **Verzioniranje i dokumentacija:** Verzija podignuta na **v1.0.23 / `20261209.3`** u `package.json`, `package-lock.json`, `src/data/version.json` i `public/version.json`, potpuno ažuriran `README.md` te zaključen dev log `docs/dev-logs/09-12-2026.md`.
+5. **Verifikacija i build:** `npm run check` (0 errors, 0 warnings, 0 hints), `npx tsc --noEmit` (exit 0) i `npm run build` (11 statičkih stranica + 4 CSV rute, verzija **v1.0.23 / `20261209.3`**).
 
 
 
