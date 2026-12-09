@@ -1,7 +1,7 @@
 # Tehnička dokumentacija projekta: Suha Marina PROIZD (suhamarina.eu)
 
-**Verzija dokumentacije:** 1.7.0 (`v1.0.20` / build `20261116.1`)  
-**Datum ažuriranja:** 16. studenoga 2026.  
+**Verzija dokumentacije:** 1.8.0 (`v1.0.21` / build `20261209.1`)  
+**Datum ažuriranja:** 9. prosinca 2026.  
 **Autor:** OleaD  
 **Klijent:** Obrt Proizd – Suha Marina, Vela Luka, Otok Korčula  
 
@@ -50,7 +50,8 @@ suhamarinaeu27/
 │   │   ├── 10-11-2026.md       # Sprint 5 (masonry, društvene mreže, crs.hr, AI/GEO llms.txt)
 │   │   ├── 13-11-2026.md       # Sprint 6–8 (ServiceBanners, responsive kartice, 5 detaljnih stranica)
 │   │   ├── 14-11-2026.md       # Sprint 9 (Unifikacija palete boja u Liburnija-smeđi ton)
-│   │   └── 16-11-2026.md       # Sprint 10 ("Nautička Tikovina & Mahagonij" paleta i vizualno usklađivanje)
+│   │   ├── 16-11-2026.md       # Sprint 10 ("Nautička Tikovina & Mahagonij" paleta i vizualno usklađivanje)
+│   │   └── 09-12-2026.md       # Sprint 11 (Službeni cjenik klijenta — 8 stavki, NN 101/2026, migracija domene)
 │   └── DOKUMENTACIJA.md        # Glavni tehnički dokument projekta
 ├── scripts/
 │   └── snapshot-cjenik.mjs     # Automatska pohrana verzija cjenika u arhivu (pre-build)
@@ -215,17 +216,17 @@ docker stop shm-nginx-test
 
 ---
 
-## 8. Verzioniranje i povijest faza (v1.0.20)
+## 8. Verzioniranje i povijest faza (v1.0.21)
 
 Verzija je zapisana u **četiri** datoteke koje moraju ostati sinkronizirane:
-- `package.json` (`"version": "1.0.20"`)
+- `package.json` (`"version": "1.0.21"`)
 - `package-lock.json` (generirani lockfile; `npm version` ga ažurira automatski)
 - `src/data/version.json` — izvor verzije za footer (`Footer.astro`)
 - `public/version.json` — javno dostupna kopija iste verzije
 
 Format build ID-a je `YYYYMMDD.N`; footer prikazuje `vX.Y.Z#YYYYMMDD.N`. Nakon svake sesije provjeriti da se ispravna verzija pojavljuje u `dist/index.html`.
 
-Trenutno stanje: **v1.0.20 / `20261116.1`** (Završene Faze 1–4, Sprint 4, Sprint 5, Sprint 6, Sprint 7, Sprint 8, Sprint 9 i Sprint 10):
+Trenutno stanje: **v1.0.21 / `20261209.1`** (Završene Faze 1–4 i Sprintovi 4–11):
 - **Faza 1:** Globalni podaci (`Ulica 41, br. 42`, `nikola.mul@gmail.com`), `sameAs` društvene mreže, prošireni `knowsAbout` u Schema.org te usklađeni Open Graph / Twitter Card meta podaci s apsolutnim URL-om slike (`1200×630 px`).
 - **Faza 2:** Navigacija i podnožje (`Navbar.astro`, `Footer.astro`) s društvenim mrežama (Facebook, Instagram, WhatsApp), poveznicom na ribolovnu elektroniku i komponentom `BackToTop.astro` (Astro SOP, nula CLS-a).
 - **Faza 3:** Proširenje i višejezično usklađenje kartica usluga (`ServicesGrid.astro` — HR, EN, DE).
@@ -300,6 +301,17 @@ Trenutno stanje: **v1.0.20 / `20261116.1`** (Završene Faze 1–4, Sprint 4, Spr
    - **Hero (`Hero.astro`):** Topli prijelaz pozadine (`bg-gradient-to-b from-[#E4D6A9]/45 via-[#FAF7F0] to-[#FAF7F0]`), H1 naslov spaja obje tamnije nijanse palete (`text-[#622B14]` + `text-[#995F2F]`), gumb za telefonski poziv je u dubokom mahagoniju (`bg-[#622B14] hover:bg-[#995F2F] text-white`), a okvir fotografije krana i donja info-traka (`16 t Scania F600 AXP • 3 širilice`) stilizirani su u mahagonij (`bg-[#622B14]`) s pješčanim bedžem (`bg-[#E4D6A9] text-[#622B14]`).
    - **Footer (`Footer.astro`), `BackToTop.astro` i `QuickContactCTA.astro`:** Podnožje je podijeljeno u dva dijela s dvije tamnije nijanse palete (gornji dio s 4 stupca u toploj tikovini `bg-[#995F2F]`, donja traka u dubokom mahagoniju `bg-[#622B14]`). `BackToTop` gumb je podignut (`bottom-24 md:bottom-20`), usklađen u mahagonij/tikovinu i obogaćen CSS `@keyframes back-to-top-float` animacijom strelice, dok je mobilni fiksni gumb *"Nazovi"* u `QuickContactCTA.astro` također prebačen u mahagonij (`bg-[#622B14]`).
 5. **Verifikacija i build:** `npm run check` (0 errors, 0 warnings, 0 hints), `npx tsc --noEmit` (exit 0) i `npm run build` (11 statičkih stranica, verzija **v1.0.20 / `20261116.1`**).
+
+## Sprint 11: Službeni cjenik klijenta (8 stavki, NN 101/2026) i migracija domene `suhamarina.eu` (09.12.2026.)
+**Verzija rješenja:** v1.0.21 (Build `20261209.1`)  
+**Status:** Produkcijski spremno, testirano i verificirano (DNS/Coolify migracija u završnoj fazi).
+
+#### Ključni postignuti rezultati:
+1. **Službeni cjenik klijenta (`src/data/cjenik.json`):** Zamijenjeno dosadašnjih 7 probnih stavki s 8 službenih stavki zaprimljenih od klijenta Nikole Žuvele, s usklađenim hrvatskim, engleskim (`nazivEn`) i njemačkim (`nazivDe`) nazivima, aktualnim i sidrenim cijenama (10.9.2026.) te `brojPohrane: "0002"` i `datumObjave: "2026-12-09T08:30:00"`.
+2. **Digitalna arhiva i HOK CSV (NN 101/2026):** Skriptom `scripts/snapshot-cjenik.mjs` pohranjen je novi arhivski snapshot `src/data/arkhiva/2026-12-09_0830.json` uz zadržavanje prethodne verzije `2026-10-01_0755.json` (≥30 dana). Verificirani su strojni CSV izlazi `/cjenik.csv`, `/cjenik-download.csv` i `/arkhiva/2026-12-09_0830.csv` (UTF-8 s BOM, naziv datoteke `USL_VELALUKA_001_0002_20261209_0830.csv`).
+3. **Verzioniranje i dokumentacija:** Verzija podignuta na **v1.0.21 / `20261209.1`** u `package.json`, `package-lock.json`, `src/data/version.json` i `public/version.json`, uz kreiran dev log `docs/dev-logs/09-12-2026.md`.
+4. **Priprema za produkcijsku migraciju domene (`suhamarina.eu`):** Provjereno da u kodu nema referenci na testnu domenu `fromcroatiawithlove.com`; `astro.config.mjs`, `robots.txt`, `llms.txt` i `Schema.astro` koriste isključivo `https://suhamarina.eu`.
+5. **Verifikacija i build:** `npm run check` (0 errors, 0 warnings, 0 hints), `npx tsc --noEmit` (exit 0) i `npm run build` (11 statičkih stranica + CSV rute, verzija **v1.0.21 / `20261209.1`**).
 
 
 

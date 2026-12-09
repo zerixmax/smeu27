@@ -1,0 +1,100 @@
+{
+  "poslovniSubjekt": "Obrt Proizd - Suha Marina",
+  "oblik": "USL",
+  "adresa": "VELALUKA",
+  "ulica": "Ulica 41, br. 42",
+  "email": "nikola.mul@gmail.com",
+  "poslovnica": "001",
+  "brojPohrane": "0002",
+  "datumObjave": "2026-12-09T08:30:00",
+  "stavke": [
+    {
+      "id": "popravak-brodskih-motora",
+      "naziv": "Popravak brodskih motora",
+      "nazivEn": "Marine engine repair",
+      "nazivDe": "Reparatur von Bootsmotoren",
+      "cijena": 50,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 50,
+      "napomena": ""
+    },
+    {
+      "id": "pregled-racunalna-dijagnostika",
+      "naziv": "Pregled i računalna dijagnostika",
+      "nazivEn": "Inspection and computer diagnostics",
+      "nazivDe": "Inspektion und Computerdiagnose",
+      "cijena": 60,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 60,
+      "napomena": ""
+    },
+    {
+      "id": "prijevoz-brodova",
+      "naziv": "Prijevoz brodova",
+      "nazivEn": "Boat transport",
+      "nazivDe": "Bootstransport",
+      "cijena": 25,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 25,
+      "napomena": ""
+    },
+    {
+      "id": "dizanje-spustanje-brodova",
+      "naziv": "Dizanje ili spuštanje brodova",
+      "nazivEn": "Boat lifting or launching",
+      "nazivDe": "Heben oder Zuwasserlassen von Booten",
+      "cijena": 50,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 50,
+      "napomena": ""
+    },
+    {
+      "id": "podvodni-radovi",
+      "naziv": "Podvodni radovi",
+      "nazivEn": "Underwater works",
+      "nazivDe": "Unterwasserarbeiten",
+      "cijena": 70,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 70,
+      "napomena": ""
+    },
+    {
+      "id": "suhi-vez",
+      "naziv": "Suhi vez",
+      "nazivEn": "Dry dock storage",
+      "nazivDe": "Trockenliegeplatz",
+      "cijena": 300,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 300,
+      "napomena": ""
+    },
+    {
+      "id": "tegljenje-pomoc-na-moru",
+      "naziv": "Tegljenje i pomoć na moru",
+      "nazivEn": "Towing and sea assistance",
+      "nazivDe": "Abschleppen und Pannenhilfe auf See",
+      "cijena": 100,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 100,
+      "napomena": ""
+    },
+    {
+      "id": "ugradnja-navigacije-elektronike",
+      "naziv": "Ugradnja navigacije i elektronike",
+      "nazivEn": "Navigation and electronics installation",
+      "nazivDe": "Installation von Navigation und Elektronik",
+      "cijena": 35,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 35,
+      "napomena": ""
+    }
+  ]
+}

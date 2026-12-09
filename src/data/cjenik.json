@@ -5,85 +5,96 @@
   "ulica": "Ulica 41, br. 42",
   "email": "nikola.mul@gmail.com",
   "poslovnica": "001",
-  "brojPohrane": "0001",
-  "datumObjave": "2026-10-01T07:55:00",
+  "brojPohrane": "0002",
+  "datumObjave": "2026-12-09T08:30:00",
   "stavke": [
     {
-      "id": "suhi-vez",
-      "naziv": "Godišnji suhi vez po metru dužnom plovila",
-      "nazivEn": "Annual dry dock storage per meter of boat length",
-      "nazivDe": "Jährlicher Trockenliegeplatz pro Meter Bootslänge",
-      "cijena": 120.00,
-      "posebanOblik": "NE",
-      "nazivPosebnogOblika": "",
-      "sidrenaCijena": 120.00,
-      "napomena": "Smještaj na postolju, video nadzor i osiguranje"
-    },
-    {
-      "id": "vadjenje-kran",
-      "naziv": "Vađenje plovila kamionskim kranom Scania (do 16 t)",
-      "nazivEn": "Boat haul-out with Scania truck crane (up to 16 t)",
-      "nazivDe": "Bootsauskranung mit Scania LKW-Kran (bis 16 t)",
-      "cijena": 150.00,
-      "posebanOblik": "NE",
-      "nazivPosebnogOblika": "",
-      "sidrenaCijena": 150.00,
-      "napomena": "Sa širilicama za brage prema tipu plovila"
-    },
-    {
-      "id": "spustanje-kran",
-      "naziv": "Spuštanje plovila u more kranom (do 16 t)",
-      "nazivEn": "Boat launch into the sea by crane (up to 16 t)",
-      "nazivDe": "Einwassern des Bootes mit Kran (bis 16 t)",
-      "cijena": 150.00,
-      "posebanOblik": "NE",
-      "nazivPosebnogOblika": "",
-      "sidrenaCijena": 150.00,
-      "napomena": "Uključuje asistenciju i rad dizaličara"
-    },
-    {
-      "id": "pranje-trupa",
-      "naziv": "Pranje podvodnog dijela trupa pod visokim tlakom",
-      "nazivEn": "High-pressure hull underwater wash",
-      "nazivDe": "Hochdruckreinigung des Unterwasserschiffs",
+      "id": "popravak-brodskih-motora",
+      "naziv": "Popravak brodskih motora",
+      "nazivEn": "Marine engine repair",
+      "nazivDe": "Reparatur von Bootsmotoren",
       "cijena": 50.00,
       "posebanOblik": "NE",
       "nazivPosebnogOblika": "",
       "sidrenaCijena": 50.00,
-      "napomena": "Skidanje algi i školjaka odmah po vađenju"
+      "napomena": ""
     },
     {
-      "id": "konzerviranje-motora",
-      "naziv": "Konzerviranje vanbrodskog motora",
-      "nazivEn": "Outboard engine winterizing",
-      "nazivDe": "Einwinterung des Außenbordmotors",
-      "cijena": 90.00,
+      "id": "pregled-racunalna-dijagnostika",
+      "naziv": "Pregled i računalna dijagnostika",
+      "nazivEn": "Inspection and computer diagnostics",
+      "nazivDe": "Inspektion und Computerdiagnose",
+      "cijena": 60.00,
       "posebanOblik": "NE",
       "nazivPosebnogOblika": "",
-      "sidrenaCijena": 90.00,
-      "napomena": "Ispiranje slatkom vodom, konzervans, antifriz"
+      "sidrenaCijena": 60.00,
+      "napomena": ""
     },
     {
-      "id": "servis-sat",
-      "naziv": "Servis brodskog motora (radni sat mehanike)",
-      "nazivEn": "Marine engine service (mechanic labor per hour)",
-      "nazivDe": "Bootsservice (Mechaniker-Arbeitsstunde)",
-      "cijena": 40.00,
+      "id": "prijevoz-brodova",
+      "naziv": "Prijevoz brodova",
+      "nazivEn": "Boat transport",
+      "nazivDe": "Bootstransport",
+      "cijena": 25.00,
       "posebanOblik": "NE",
       "nazivPosebnogOblika": "",
-      "sidrenaCijena": 40.00,
-      "napomena": "Ulje, filteri i potrošni dijelovi obračunavaju se zasebno"
+      "sidrenaCijena": 25.00,
+      "napomena": ""
     },
     {
-      "id": "popravci-plastike",
-      "naziv": "Popravci stakloplastike i gelcoata (radni sat)",
-      "nazivEn": "Fiberglass and gelcoat repairs (labor per hour)",
-      "nazivDe": "GFK- und Gelcoat-Reparaturen (Arbeitsstunde)",
-      "cijena": 45.00,
+      "id": "dizanje-spustanje-brodova",
+      "naziv": "Dizanje ili spuštanje brodova",
+      "nazivEn": "Boat lifting or launching",
+      "nazivDe": "Heben oder Zuwasserlassen von Booten",
+      "cijena": 50.00,
       "posebanOblik": "NE",
       "nazivPosebnogOblika": "",
-      "sidrenaCijena": 45.00,
-      "napomena": "Sanacija oštećenja, poliranje i krpanje gumenjaka"
+      "sidrenaCijena": 50.00,
+      "napomena": ""
+    },
+    {
+      "id": "podvodni-radovi",
+      "naziv": "Podvodni radovi",
+      "nazivEn": "Underwater works",
+      "nazivDe": "Unterwasserarbeiten",
+      "cijena": 70.00,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 70.00,
+      "napomena": ""
+    },
+    {
+      "id": "suhi-vez",
+      "naziv": "Suhi vez",
+      "nazivEn": "Dry dock storage",
+      "nazivDe": "Trockenliegeplatz",
+      "cijena": 300.00,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 300.00,
+      "napomena": ""
+    },
+    {
+      "id": "tegljenje-pomoc-na-moru",
+      "naziv": "Tegljenje i pomoć na moru",
+      "nazivEn": "Towing and sea assistance",
+      "nazivDe": "Abschleppen und Pannenhilfe auf See",
+      "cijena": 100.00,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 100.00,
+      "napomena": ""
+    },
+    {
+      "id": "ugradnja-navigacije-elektronike",
+      "naziv": "Ugradnja navigacije i elektronike",
+      "nazivEn": "Navigation and electronics installation",
+      "nazivDe": "Installation von Navigation und Elektronik",
+      "cijena": 35.00,
+      "posebanOblik": "NE",
+      "nazivPosebnogOblika": "",
+      "sidrenaCijena": 35.00,
+      "napomena": ""
     }
   ]
 }
