@@ -3,7 +3,7 @@
 Produkcijska web platforma obrta **Proizd – Suha Marina i servis brodova** (Ulica 41, br. 42, 20270 Vela Luka, otok Korčula), migrirana s naslijeđenog Joomla 3.10.12 CMS-a na statički generirani **Astro 7** framework.
 
 - **Produkcijska domena:** [https://suhamarina.eu](https://suhamarina.eu)
-- **Trenutna verzija:** `v1.0.23` (build `20261209.3`)
+- **Trenutna verzija:** `v1.0.24` (build `20261214.1`)
 - **Izlaz builda:** 11 statičkih HTML stranica + strojni CSV endpointi (NN 101/2026) + i18n sitemap + AI/GEO `llms.txt`
 
 ---
@@ -38,12 +38,12 @@ Produkcijska web platforma obrta **Proizd – Suha Marina i servis brodova** (Ul
 
 ### 3. Verzioniranje i praćenje builda
 - Verzija se sinkronizirano održava u **4 datoteke**: `package.json`, `package-lock.json`, `src/data/version.json` i `public/version.json` (dostupno javno na `/version.json`).
-- U podnožju stranice (`Footer.astro`) prikazuje se oznaka `vX.Y.Z` (npr. `v1.0.23`) uz `title` atribut s brojem builda i datumom (`Build 20261209.3 • 2026-12-09`).
+- U podnožju stranice (`Footer.astro`) prikazuje se oznaka `vX.Y.Z` (npr. `v1.0.24`) uz `title` atribut s brojem builda i datumom (`Build 20261214.1 • 2026-12-14`).
 
 ### 4. Konverzija i mediji
 - **Primarni kontakt:** `+385 98 954 03 88` (poziv i WhatsApp), dodatni kontakti, e-mail `nikola.mul@gmail.com`, Facebook i Instagram poveznice.
 - **Mobilni Sticky CTA (`QuickContactCTA.astro`):** Fiksna traka za brzi poziv i WhatsApp upit + animirani `BackToTop.astro` gumb.
-- **Oprema i kapaciteti:** Kamionski kran Scania F600 AXP nosivosti 16 tona s 3 širilice za brage, suhi vez 500 m od mora, galerija od 25 fotografija s lightbox pregledom.
+- **Oprema i kapaciteti:** Kamionski kran Scania F600 AXP nosivosti 16 tona s 3 širilice za brage, suhi vez 500 m od mora, galerija od 31 fotografije s lightbox pregledom.
 
 ---
 
@@ -90,13 +90,13 @@ SuhaMarinaEu27/
 │   └── snapshot-cjenik.mjs       # Pre-build pohrana verzije cjenika u arhivu
 ├── src/
 │   ├── assets/
-│   │   ├── images/gallery/       # 25 optimiziranih fotografija infrastrukture i radova
+│   │   ├── images/gallery/       # 31 optimiziranih fotografija infrastrukture i radova
 │   │   └── logos/                # PROIZD logo i logotipi partnerskih brendova
 │   ├── components/
 │   │   ├── BackToTop.astro       # Animirani gumb za povratak na vrh
 │   │   ├── FAQ.astro             # Česta pitanja + FAQPage JSON-LD
 │   │   ├── Footer.astro          # Dvodijelni footer, kontakti, NN 101/2026 linkovi i verzija
-│   │   ├── Gallery.astro         # Masonry galerija (6 nasumičnih + lightbox kroz svih 25)
+│   │   ├── Gallery.astro         # Masonry galerija (6 nasumičnih + lightbox kroz svih 31)
 │   │   ├── Hero.astro            # Hero sekcija s kranom 16 t i CTA gumbima
 │   │   ├── LocationAndReviews.astro # Google Maps fasada (lazy-load) i recenzije
 │   │   ├── Navbar.astro          # Navigacija, HR/EN/DE preklopnik i mobilni izbornik

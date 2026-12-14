@@ -27,6 +27,12 @@ import imgPluća from '../assets/images/gallery/suha-marina-vela-luka-2022.jpeg'
 import imgPluća2 from '../assets/images/gallery/suha-marina-vela-luka-2022_02.jpeg';
 import imgPluća3 from '../assets/images/gallery/suha-marina-vela-luka-2022_03.jpeg';
 import imgPlucaAlt from '../assets/images/gallery/suha-marina-vela-luka-2022_092_1.png';
+import imgDvoriste01 from '../assets/images/gallery/suha-marina-eu-velaluka01_olead_smeu27.webp';
+import imgUlaz02 from '../assets/images/gallery/suha-marina-eu-velaluka02_olead_smeu27.webp';
+import imgDvoriste03 from '../assets/images/gallery/suha-marina-eu-velaluka03_olead_smeu27.webp';
+import imgDvoriste04 from '../assets/images/gallery/suha-marina-eu-velaluka04_olead_smeu27.webp';
+import imgDvoriste05 from '../assets/images/gallery/suha-marina-eu-velaluka05_olead_smeu27.webp';
+import imgUlaz06 from '../assets/images/gallery/suha-marina-eu-velaluka06_olead_smeu27.webp';
 
 interface Props {
   lang?: 'hr' | 'en' | 'de';
@@ -84,6 +90,16 @@ const seriesAlt = {
     hr: "Brodovi na plićaku i u luci Vela Luka",
     en: "Boats on the shallows and in the Vela Luka harbour",
     de: "Boote auf der Flachwasserzone und im Hafen von Vela Luka"
+  },
+  dvoriste: {
+    hr: "Zračna snimka dvorišta suhe marine Proizd s brodovima pod ceradom",
+    en: "Aerial view of the Proizd dry dock yard with boats under covers",
+    de: "Luftaufnahme des Proizd-Lagerplatzes mit abgedeckten Booten"
+  },
+  ulaz: {
+    hr: "Ulaz u suhu marinu Proizd u Veloj Luci s brodovima i servisnim natpisima",
+    en: "Entrance to the Proizd dry dock in Vela Luka with boats and service signs",
+    de: "Einfahrt zur Trockenmarina Proizd in Vela Luka mit Booten und Service-Schildern"
   }
 };
 
@@ -110,6 +126,12 @@ const sources: { id: string; src: ImageMetadata; series: Series }[] = [
   { id: 'dron-16', src: imgDron16, series: 'dron' },
   { id: 'dron-26', src: imgDron26, series: 'dron' },
   { id: 'dron-27', src: imgDron27, series: 'dron' },
+  { id: 'dvoriste-01', src: imgDvoriste01, series: 'dvoriste' },
+  { id: 'dvoriste-03', src: imgDvoriste03, series: 'dvoriste' },
+  { id: 'dvoriste-04', src: imgDvoriste04, series: 'dvoriste' },
+  { id: 'dvoriste-05', src: imgDvoriste05, series: 'dvoriste' },
+  { id: 'ulaz-02', src: imgUlaz02, series: 'ulaz' },
+  { id: 'ulaz-06', src: imgUlaz06, series: 'ulaz' },
   { id: 'vez', src: imgVezCamci, series: 'vez' },
   { id: 'pluca', src: imgPluća, series: 'pluca' },
   { id: 'pluca-02', src: imgPluća2, series: 'pluca' },
@@ -123,7 +145,7 @@ const items = sources.map((s) => ({
   alt: seriesAlt[s.series][lang] || seriesAlt[s.series].hr
 }));
 
-// Lightbox: webp bez upscale-a, ali najviše 1600 px širine da 25 slika
+// Lightbox: webp bez upscale-a, ali najviše 1600 px širine da 31 slika
 // ne zauzima nekoliko MB u dist/ (učitavaju se tek pri otvaranju).
 const LIGHTBOX_MAX = 1600;
 // Koliko slika se prikazuje u mreži. Ostatak ostaje u HTML-u (skriven preko
@@ -216,7 +238,7 @@ const lightbox = await Promise.all(
 </div>
 
 <!-- Mreža ostaje nevidljiva dok skripta ne odabere koje 6 slika ide na
-     stranicu (inače bi se na sporijim uređajima bljesnulo svih 25). Prostor je
+     stranicu (inače bi se na sporijim uređajima bljesnulo svih 31). Prostor je
      rezerviran (visibility, ne display) pa nema skoka izgleda. -->
 <style is:global>
   html:not(.gallery-ready) [data-gallery-grid] { visibility: hidden; }

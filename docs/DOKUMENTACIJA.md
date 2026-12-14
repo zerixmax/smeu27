@@ -1,7 +1,7 @@
 # Tehnička dokumentacija projekta: Suha Marina PROIZD (suhamarina.eu)
 
-**Verzija dokumentacije:** 1.9.0 (`v1.0.23` / build `20261209.3`)  
-**Datum ažuriranja:** 9. prosinca 2026.  
+**Verzija dokumentacije:** 1.10.0 (`v1.0.24` / build `20261214.1`)  
+**Datum ažuriranja:** 14. prosinca 2026.  
 **Autor:** OleaD  
 **Klijent:** Obrt Proizd – Suha Marina, Vela Luka, Otok Korčula  
 
@@ -51,7 +51,8 @@ suhamarinaeu27/
 │   │   ├── 13-11-2026.md       # Sprint 6–8 (ServiceBanners, responsive kartice, 5 detaljnih stranica)
 │   │   ├── 14-11-2026.md       # Sprint 9 (Unifikacija palete boja u Liburnija-smeđi ton)
 │   │   ├── 16-11-2026.md       # Sprint 10 ("Nautička Tikovina & Mahagonij" paleta i vizualno usklađivanje)
-│   │   └── 09-12-2026.md       # Sprint 11 (Službeni cjenik klijenta — 8 stavki, NN 101/2026, migracija domene)
+│   │   ├── 09-12-2026.md       # Sprint 11 (Službeni cjenik klijenta — 8 stavki, NN 101/2026, migracija domene)
+│   │   └── 14-12-2026.md       # Sprint 12 (Galerija proširena na 31 fotografiju, alt opisi novih snimki)
 │   └── DOKUMENTACIJA.md        # Glavni tehnički dokument projekta
 ├── scripts/
 │   └── snapshot-cjenik.mjs     # Automatska pohrana verzija cjenika u arhivu (pre-build)
@@ -66,7 +67,7 @@ suhamarinaeu27/
 ├── src/
 │   ├── assets/
 │   │   ├── images/
-│   │   │   └── gallery/        # Galerija visoke rezolucije (25 unikatnih fotografija)
+│   │   │   └── gallery/        # Galerija visoke rezolucije (31 unikatna fotografija)
 │   │   └── logos/              # Vektorski i rasterski logotipi brendova i obrta
 │   ├── components/             # Modularne Astro komponente (Navbar, Hero, ServiceBanners, BackToTop...)
 │   ├── data/
@@ -216,17 +217,17 @@ docker stop shm-nginx-test
 
 ---
 
-## 8. Verzioniranje i povijest faza (v1.0.23)
+## 8. Verzioniranje i povijest faza (v1.0.24)
 
 Verzija je zapisana u **četiri** datoteke koje moraju ostati sinkronizirane:
-- `package.json` (`"version": "1.0.23"`)
+- `package.json` (`"version": "1.0.24"`)
 - `package-lock.json` (generirani lockfile; `npm version` ga ažurira automatski)
 - `src/data/version.json` — izvor verzije za footer (`Footer.astro`)
 - `public/version.json` — javno dostupna kopija iste verzije
 
 Format build ID-a je `YYYYMMDD.N`; footer prikazuje `vX.Y.Z` uz hover tooltip (`Build YYYYMMDD.N • YYYY-MM-DD`). Nakon svake sesije provjeriti da se ispravna verzija pojavljuje u `dist/index.html` i `dist/version.json`.
 
-Trenutno stanje: **v1.0.23 / `20261209.3`** (Završene Faze 1–4 i Sprintovi 4–11 — **UŽIVO na `https://suhamarina.eu`**):
+Trenutno stanje: **v1.0.24 / `20261214.1`** (Završene Faze 1–4 i Sprintovi 4–12 — **UŽIVO na `https://suhamarina.eu`**):
 - **Faza 1:** Globalni podaci (`Ulica 41, br. 42`, `nikola.mul@gmail.com`), `sameAs` društvene mreže, prošireni `knowsAbout` u Schema.org te usklađeni Open Graph / Twitter Card meta podaci s apsolutnim URL-om slike (`1200×630 px`).
 - **Faza 2:** Navigacija i podnožje (`Navbar.astro`, `Footer.astro`) s društvenim mrežama (Facebook, Instagram, WhatsApp), poveznicom na ribolovnu elektroniku i komponentom `BackToTop.astro` (Astro SOP, nula CLS-a).
 - **Faza 3:** Proširenje i višejezično usklađenje kartica usluga (`ServicesGrid.astro` — HR, EN, DE).
@@ -318,3 +319,14 @@ Trenutno stanje: **v1.0.23 / `20261209.3`** (Završene Faze 1–4 i Sprintovi 4�
 
 
 
+
+## Sprint 12: Proširenje galerije na 31 fotografiju i revizija alt opisa (14.12.2026.)
+**Verzija rješenja:** v1.0.24 (Build `20261214.1`)  
+**Status:** Produkcijski spremno, testirano i verificirano.
+
+#### Ključni postignuti rezultati:
+1. **Šest novih fotografija u galeriji (`src/components/Gallery.astro`):** Dodane su snimke `suha-marina-eu-velaluka01–06_olead_smeu27.webp` (1280×853). Četiri zračne snimke dvorišta (01, 03, 04, 05) grupirane su u novu seriju `dvoriste`, a dvije snimke ulaza s ceste (02, 06) u novu seriju `ulaz`.
+2. **Ručno pregledani alt opisi:** Za razliku od ranijih alt opisa generiranih iz imena datoteka, nove su fotografije pregledane i opisane sadržajno, s prijevodima na HR/EN/DE (npr. „Zračna snimka dvorišta suhe marine Proizd s brodovima pod ceradom“).
+3. **Galerija 25 → 31:** Mreža i dalje prikazuje 6 nasumičnih fotografija po sesiji (rotacija u `sessionStorage`), a lightbox lista svih 31 (brojač „1 / 31“, `wrap` 31 → 1). Ažurirani su komentari i brojke u `README.md` i `docs/DOKUMENTACIJA.md`.
+4. **Verzioniranje i dokumentacija:** Verzija podignuta na **v1.0.24 / `20261214.1`** u `package.json`, `package-lock.json`, `src/data/version.json` i `public/version.json` te zaključen dev log `docs/dev-logs/14-12-2026.md`.
+5. **Verifikacija i build:** `npm run check` (0 errors, 0 warnings, 0 hints), `npx tsc --noEmit` (exit 0) i `npm run build` (11 statičkih stranica + 4 CSV rute, verzija **v1.0.24 / `20261214.1`**).
